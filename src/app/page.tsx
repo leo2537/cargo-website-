@@ -1,130 +1,258 @@
+"use client";
+import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import { featuredProjects } from "@/lib/data";
-import ContactForm from "@/components/ContactForm";
 import PageLayout from "@/components/PageLayout";
 
+const slides = [
+  {
+    src: "https://cargoarchitecture.ca/wp-content/uploads/2024/09/CARGOarchitecture-Realisation-Multi-Elevation-1_1-1200x798.jpg",
+    name: "Quartier Élévation",
+    description: "6-storey multi-residential building, Lévis QC, 2022",
+  },
+  {
+    src: "https://cargoarchitecture.ca/wp-content/uploads/2024/09/CARGOarchitecture-Realisation-Residentiel-Villa-Boreale-1-1200x800.jpg",
+    name: "Villa Boréale",
+    description: "Contemporary residential cabin, Charlevoix QC, 2015",
+  },
+  {
+    src: "https://cargoarchitecture.ca/wp-content/uploads/2025/04/Cargoarchitecture-Multi-Residentielle-La-cour-app-01-2-1200x675.jpg",
+    name: "La Cour",
+    description: "Modern apartment complex, Québec City, 2025",
+  },
+  {
+    src: "https://cargoarchitecture.ca/wp-content/uploads/2025/05/CARGOarchitecture-Quartier-Elevation-2_EXT-01_.jpg",
+    name: "Quartier Élévation Phase 2",
+    description: "Multi-residential complex phase 2, Lévis QC, 2024",
+  },
+];
+
+const services = [
+  {
+    num: "01",
+    category: "Residential",
+    description: "Custom homes & villas",
+    bgImage:
+      "https://cargoarchitecture.ca/wp-content/uploads/2024/09/CARGOarchitecture-Realisation-Residentiel-Villa-Boreale-1-1200x800.jpg",
+  },
+  {
+    num: "02",
+    category: "Multi-Residential",
+    description: "Apartment buildings & housing",
+    bgImage:
+      "https://cargoarchitecture.ca/wp-content/uploads/2025/04/Cargoarchitecture-Multi-Residentielle-La-cour-app-01-2-1200x675.jpg",
+  },
+  {
+    num: "03",
+    category: "Commercial",
+    description: "Restaurants & retail",
+    bgImage:
+      "https://cargoarchitecture.ca/wp-content/uploads/2025/05/CargoArchitecture-Delice-de-lhetriere_01-1200x800.jpg",
+  },
+  {
+    num: "04",
+    category: "Institutional",
+    description: "Public buildings & offices",
+    bgImage:
+      "https://cargoarchitecture.ca/wp-content/uploads/2025/08/CARGOarchitecture_Centre-a-Nous_EXT_1Px_DaveTremblay_01-1200x800.jpg",
+  },
+];
+
+// Slide component with JS-driven hover popup
+function Slide({ slide }: { slide: typeof slides[0] }) {
+  const popupRef = useRef<HTMLDivElement>(null);
+
+  const handleEnter = useCallback(() => {
+    if (popupRef.current) popupRef.current.style.transform = "translateY(0)";
+  }, []);
+  const handleLeave = useCallback(() => {
+    if (popupRef.current) popupRef.current.style.transform = "translateY(100%)";
+  }, []);
+
+  return (
+    <div
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      style={{ position: "relative", overflow: "hidden", flexShrink: 0, aspectRatio: "3/2" }}
+      className="w-[50vw] max-md:w-[85vw]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={slide.src}
+        alt={slide.name}
+        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "none" }}
+      />
+      <div
+        ref={popupRef}
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          backgroundColor: "white",
+          padding: "16px",
+          zIndex: 20,
+          transform: "translateY(100%)",
+          transition: "transform 300ms ease-out",
+        }}
+      >
+        <p style={{ fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#070707", marginBottom: "4px" }}>
+          {slide.name}
+        </p>
+        <p style={{ fontSize: "12px", color: "#5d5d5d", lineHeight: 1.5 }}>
+          {slide.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Service column with JS-driven hover bg
+function ServiceCol({ svc, isLast }: { svc: typeof services[0]; isLast: boolean }) {
+  const bgRef = useRef<HTMLDivElement>(null);
+  const handleEnter = useCallback(() => {
+    if (bgRef.current) bgRef.current.style.opacity = "0.2";
+  }, []);
+  const handleLeave = useCallback(() => {
+    if (bgRef.current) bgRef.current.style.opacity = "0";
+  }, []);
+
+  return (
+    <Link
+      href="/projects"
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      className="no-underline block"
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        cursor: "pointer",
+        borderRight: isLast ? "none" : "1px solid #dbdbdb",
+      }}
+    >
+      {/* Hover background image */}
+      <div
+        ref={bgRef}
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `url(${svc.bgImage})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          opacity: 0,
+          transition: "opacity 300ms ease",
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Content */}
+      <div style={{ position: "relative", zIndex: 10, minHeight: "300px", display: "flex", flexDirection: "column", padding: "40px 32px" }}>
+        {/* Number — centered */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flex: 1 }}>
+          <span
+            style={{
+              fontSize: "clamp(80px, 10vw, 140px)",
+              fontWeight: 300,
+              lineHeight: 1,
+              color: "#070707",
+            }}
+          >
+            {svc.num}
+          </span>
+        </div>
+
+        {/* Bottom content */}
+        <div>
+          <span
+            style={{
+              display: "inline-block",
+              borderRadius: "9999px",
+              border: "1px solid #070707",
+              padding: "4px 12px",
+              fontSize: "11px",
+              textTransform: "uppercase",
+              letterSpacing: "0.12em",
+              color: "#070707",
+              marginBottom: "12px",
+            }}
+          >
+            {svc.category}
+          </span>
+          <p style={{ fontSize: "14px", color: "#5d5d5d", lineHeight: 1.6, marginBottom: "24px" }}>
+            {svc.description}
+          </p>
+          <span style={{ fontSize: "20px", color: "#070707" }}>→</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function Home() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActive(prev => (prev + 1) % slides.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slide = track.children[0] as HTMLElement;
+    if (!slide) return;
+    track.scrollTo({ left: active * slide.offsetWidth, behavior: "smooth" });
+  }, [active]);
+
   return (
     <PageLayout>
-      {/* ===== HERO ===== */}
-      <section className="pt-40 pb-20 px-10 max-md:px-6 border-b border-[#e2e2e2] bg-white">
-        <div className="max-w-[1440px] mx-auto">
-          <span className="block text-[11px] font-medium tracking-[0.15em] uppercase text-[#999999] mb-6">
-            Start a Project
-          </span>
-          <h1
-            className="font-medium tracking-[-0.02em] leading-[1.05] text-[#1d1d1d] mb-8"
-            style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}
-          >
-            Start a Project
-          </h1>
-          <p className="text-[18px] leading-[1.7] text-[#666666] max-w-[560px] mb-10">
-            Collection of this information is the first step in an architectural project.
-            We invite you to fill out the form or schedule an appointment with us.
-          </p>
-          <a
-            href="#contact-form"
-            className="inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.1em] text-[#1d1d1d] border-b border-[#1d1d1d] pb-1 hover:opacity-60 transition-opacity no-underline"
-          >
-            Fill out the form
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </a>
+      {/* ===== SLIDESHOW ===== */}
+      <section style={{ paddingTop: "64px", overflow: "hidden" }}>
+        <div ref={trackRef} style={{ display: "flex", overflowX: "hidden" }}>
+          {slides.map((slide, i) => (
+            <Slide key={i} slide={slide} />
+          ))}
         </div>
       </section>
 
-      {/* ===== FEATURED PROJECTS ===== */}
-      <section className="px-10 max-md:px-6 py-20 bg-white border-b border-[#e2e2e2]">
-        <div className="max-w-[1440px] mx-auto">
-          <div className="flex justify-between items-baseline border-b border-[#e2e2e2] pb-5 mb-[2px]">
-            <span className="text-[13px] font-medium tracking-[0.1em] uppercase text-[#1d1d1d]">
-              Selected Projects
-            </span>
-            <Link
-              href="/projects"
-              className="text-[13px] text-[#999999] hover:text-[#1d1d1d] transition-colors flex items-center gap-1 no-underline"
-            >
-              View all
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
+      {/* ===== BRAND ROW ===== */}
+      <div style={{
+        width: "100vw",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "flex-end",
+        padding: "1.5rem 0",
+        margin: "0",
+        overflow: "hidden",
+        backgroundColor: "#fff",
+      }}>
+        <span style={{
+          fontSize: "clamp(60px, 10vw, 140px)",
+          fontWeight: 400,
+          lineHeight: 1,
+          letterSpacing: "-0.03em",
+          whiteSpace: "nowrap",
+          paddingLeft: "1rem",
+        }}>CARGO</span>
+        <span style={{
+          fontSize: "clamp(60px, 10vw, 140px)",
+          fontWeight: 400,
+          lineHeight: 1,
+          letterSpacing: "-0.03em",
+          whiteSpace: "nowrap",
+          paddingRight: "1rem",
+        }}>ARCHITECTURE</span>
+      </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[2px] bg-[#e2e2e2]">
-            {featuredProjects.map(project => (
-              <Link
-                key={project.id}
-                href={`/projects/${project.slug}`}
-                className="project-card block bg-white overflow-hidden group no-underline text-inherit"
-              >
-                <div className="relative overflow-hidden" style={{ aspectRatio: "3/2" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={project.imageUrl}
-                    alt={project.name}
-                    className="project-card-image w-full h-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300">
-                    <span className="absolute top-4 left-4 text-[10px] font-medium tracking-[0.12em] uppercase text-white bg-black/50 px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
-                <div className="px-5 py-4 bg-white">
-                  <h3 className="text-[13px] font-medium text-[#1d1d1d] uppercase tracking-[0.02em] leading-tight mb-1.5">
-                    {project.name}
-                  </h3>
-                  <div className="flex gap-2 text-[11px] text-[#999999] items-center">
-                    <span>{project.year}</span>
-                    <span className="opacity-40">·</span>
-                    <span>{project.location}</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CONTACT FORM ===== */}
-      <section id="contact-form" className="bg-[#f5f5f5] px-10 max-md:px-6 py-20">
-        <div className="max-w-[1440px] mx-auto">
-          <span className="block text-[11px] font-medium tracking-[0.15em] uppercase text-[#999999] mb-4">
-            Contact
-          </span>
-          <h2
-            className="font-medium tracking-[-0.015em] text-[#1d1d1d] mb-4"
-            style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-          >
-            Your project starts here
-          </h2>
-          <p className="text-[15px] text-[#666666] mb-12">
-            Or{" "}
-            <a
-              href="mailto:contact@cargoarchitecture.ca"
-              className="text-[#1d1d1d] underline underline-offset-2 hover:opacity-60 transition-opacity"
-            >
-              schedule a meeting
-            </a>{" "}
-            with us.
-          </p>
-          <ContactForm />
+      {/* ===== SERVICES ===== */}
+      <section style={{ borderTop: "1px solid #dbdbdb", borderBottom: "1px solid #dbdbdb", padding: "0 40px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)" }}>
+          {services.map((svc, i) => (
+            <ServiceCol key={svc.num} svc={svc} isLast={i === services.length - 1} />
+          ))}
         </div>
       </section>
     </PageLayout>

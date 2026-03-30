@@ -187,6 +187,7 @@ export default function AboutPage() {
                     alt={member.name}
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
+                    style={{ filter: "none" }}
                   />
                 </div>
                 <div className="p-5">

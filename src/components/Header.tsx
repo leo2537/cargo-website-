@@ -1,50 +1,41 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CargoLogoDark, MenuIcon, CloseIcon } from "@/components/icons";
+import { MenuIcon, CloseIcon } from "@/components/icons";
 import { navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <>
-      <header
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300",
-          scrolled
-            ? "border-b border-[#e2e2e2] shadow-[0_1px_8px_rgba(0,0,0,0.06)]"
-            : "border-b border-transparent"
-        )}
-      >
-        <div className="max-w-[1440px] mx-auto px-10 max-md:px-6 h-20 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#C8E636]">
+        <div className="max-w-[1440px] mx-auto px-10 max-md:px-6 h-16 flex items-center justify-between gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <CargoLogoDark className="h-7 w-auto" />
+          <Link
+            href="/"
+            className="no-underline flex-shrink-0"
+            style={{ fontSize: "1.1rem", fontWeight: 800, letterSpacing: "-0.02em", color: "#070707" }}
+          >
+            CARGO
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-10">
+          {/* Desktop nav — centered */}
+          <nav className="hidden md:flex items-center gap-8 flex-1 justify-center">
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-[14px] tracking-[0.02em] no-underline transition-colors relative pb-0.5",
-                  "after:absolute after:bottom-0 after:left-0 after:h-px after:bg-current after:transition-all after:duration-300",
+                  "text-[13px] tracking-[0.03em] no-underline text-[#070707] transition-opacity duration-[150ms] relative pb-0.5",
+                  "after:absolute after:bottom-0 after:left-0 after:h-px after:bg-[#070707]",
+                  "after:transition-all after:duration-[150ms]",
                   pathname === link.href
-                    ? "text-[#1d1d1d] after:w-full"
-                    : "text-[#1d1d1d] after:w-0 hover:after:w-full"
+                    ? "after:w-full"
+                    : "after:w-0 hover:after:w-full hover:opacity-60"
                 )}
               >
                 {link.label}
@@ -53,16 +44,22 @@ export default function Header() {
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 flex-shrink-0">
             <Link
               href="/fr/"
-              className="text-[13px] uppercase tracking-[0.05em] text-[#999999] no-underline hover:text-[#1d1d1d] transition-colors"
+              className="hidden md:block text-[12px] uppercase tracking-[0.06em] text-[#070707] no-underline opacity-60 hover:opacity-100 transition-opacity duration-[150ms]"
             >
               Fr
             </Link>
+            <Link
+              href="/contact"
+              className="hidden md:inline-flex items-center bg-[#070707] text-white text-[11px] uppercase tracking-[0.1em] px-5 py-2.5 no-underline hover:opacity-80 transition-opacity duration-[150ms]"
+            >
+              Your project starts here
+            </Link>
             <button
               onClick={() => setMobileOpen(true)}
-              className="md:hidden p-1 text-[#1d1d1d] cursor-pointer bg-transparent border-none"
+              className="md:hidden p-1 text-[#070707] cursor-pointer bg-transparent border-none"
               aria-label="Open menu"
             >
               <MenuIcon className="w-6 h-6" />
@@ -71,14 +68,16 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile nav overlay */}
+      {/* Mobile overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-[100] bg-white flex flex-col">
-          <div className="flex items-center justify-between px-6 h-20 border-b border-[#e2e2e2]">
-            <CargoLogoDark className="h-7 w-auto" />
+        <div className="fixed inset-0 z-[100] bg-[#C8E636] flex flex-col">
+          <div className="flex items-center justify-between px-6 h-16">
+            <span style={{ fontSize: "1.1rem", fontWeight: 800, letterSpacing: "-0.02em", color: "#070707" }}>
+              CARGO
+            </span>
             <button
               onClick={() => setMobileOpen(false)}
-              className="p-1 text-[#1d1d1d] cursor-pointer bg-transparent border-none"
+              className="p-1 text-[#070707] cursor-pointer bg-transparent border-none"
               aria-label="Close menu"
             >
               <CloseIcon className="w-6 h-6" />
@@ -91,21 +90,23 @@ export default function Header() {
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "text-[24px] font-medium py-5 border-b border-[#e2e2e2] no-underline transition-colors",
-                  pathname === link.href
-                    ? "text-[#1d1d1d]"
-                    : "text-[#666666] hover:text-[#1d1d1d]"
+                  "text-[24px] font-medium py-5 border-b border-black/10 no-underline transition-opacity duration-[150ms] text-[#070707]",
+                  pathname === link.href ? "opacity-100" : "opacity-60 hover:opacity-100"
                 )}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="px-6 pb-10">
+          <div className="px-6 pb-10 flex flex-col gap-4">
             <Link
-              href="/fr/"
-              className="text-[13px] uppercase tracking-[0.05em] text-[#999] no-underline"
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center justify-center bg-[#070707] text-white text-[12px] uppercase tracking-[0.1em] px-5 py-3.5 no-underline"
             >
+              Your project starts here
+            </Link>
+            <Link href="/fr/" className="text-[13px] uppercase tracking-[0.05em] text-[#070707] no-underline opacity-60">
               Fr
             </Link>
           </div>

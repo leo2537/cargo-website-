@@ -26,6 +26,7 @@ export const featuredProjects: Project[] = [
     location: "Saint-Augustin-de-Desmaures",
     category: "Industrial",
     imageUrl: "/images/projects/jdhm.jpg",
+    description: "Corporate HQ building, Saint-Augustin, 2018",
     slug: "jdhm-siege-social",
   },
   {
@@ -36,6 +37,7 @@ export const featuredProjects: Project[] = [
     category: "Multi-residential",
     imageUrl: "/images/projects/quartier-elevation-1.jpg",
     slug: "quartier-elevation-phase-1",
+    description: "6-storey residential building, Lévis, 2022",
   },
   {
     id: "villa-boreale",
@@ -45,6 +47,7 @@ export const featuredProjects: Project[] = [
     category: "Residential",
     imageUrl: "/images/projects/villa-boreale.jpg",
     slug: "villa-boreale",
+    description: "Contemporary residential cabin, Charlevoix, 2015",
   },
 ];
 
@@ -57,6 +60,7 @@ export const allProjects: Project[] = [
     category: "Multi-residential",
     imageUrl: "/images/projects/la-cour.jpg",
     slug: "la-cour-appartements",
+    description: "Modern multi-residential complex, Québec, 2025",
   },
   {
     id: "quartier-elevation-3",
@@ -111,6 +115,7 @@ export const allProjects: Project[] = [
     category: "Multi-residential",
     imageUrl: "/images/projects/quartier-elevation-2.jpg",
     slug: "quartier-elevation-phase-2",
+    description: "Multi-residential phase 2, Lévis, 2024",
   },
   {
     id: "odanak",
@@ -201,6 +206,7 @@ export const allProjects: Project[] = [
     category: "Multi-residential",
     imageUrl: "/images/projects/quartier-elevation-1.jpg",
     slug: "quartier-elevation-phase-1",
+    description: "6-storey residential building, Lévis, 2022",
   },
   {
     id: "delices-hetriere",
@@ -363,6 +369,7 @@ export const allProjects: Project[] = [
     category: "Residential",
     imageUrl: "/images/projects/villa-boreale.jpg",
     slug: "villa-boreale",
+    description: "Contemporary residential cabin, Charlevoix, 2015",
   },
   {
     id: "sarahs-house",
@@ -425,6 +432,7 @@ export const allProjects: Project[] = [
     location: "Saint-Augustin-de-Desmaures",
     category: "Industrial",
     imageUrl: "/images/projects/jdhm.jpg",
+    description: "Corporate HQ building, Saint-Augustin, 2018",
     slug: "jdhm-siege-social",
   },
 ];
